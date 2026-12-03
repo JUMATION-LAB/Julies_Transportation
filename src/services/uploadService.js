@@ -1,5 +1,5 @@
 const { randomUUID } = require('node:crypto');
-const { supabase } = require('../config/supabase');
+const supabase  = require('../config/supabase');
 const { AppError } = require('../utils/AppError');
 
 
@@ -9,7 +9,6 @@ const uploadImage = async (file)=>{
     if(!file){
         throw new AppError('Image is required.' , 400 );
     }
-
 
     // These check the file's signature bytes. This is safer than trusting only the filename or MIME type provided by the browser.
     const isPng  = file.buffer.subarray(0 , 3).equals(
@@ -29,7 +28,7 @@ const uploadImage = async (file)=>{
     const filePath = `gallery/${randomUUID()}.${extension}`;
     
     const { data , error } = await supabase.storage
-    .from('julie-images')
+    .from('julies-images')
     .upload( filePath, file.buffer , {
         contentType,
         upsert: false //Prevents overwriting an existing object at the same path.
@@ -43,7 +42,7 @@ const uploadImage = async (file)=>{
 
     return {
         path: data.path,
-        image_url: publicData.getPublicUrl
+        image_url: publicData.publicUrl
     };
 
 };

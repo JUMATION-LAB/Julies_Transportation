@@ -22,7 +22,7 @@ const validateGallery = (req, res, next) => {
             message: 'Image URL is required.'
         });
     }
-
+    
     ['title', 'description'].forEach((field) => {
         if (
             gallery[field] !== undefined &&

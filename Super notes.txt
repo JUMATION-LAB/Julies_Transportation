@@ -1,0 +1,3 @@
+sb_secret_q... - This grants full supabase access and bypasses RLS.
+authenticate - This creates the user thus req.user not being undefined which authorize depends on.
+Unlike JSON, ordinary multipart form fields arrive as strings. Therefore, we may need to convert them before validation or database insertion.

@@ -15,6 +15,7 @@ const authorize = (...roles) => { /// JavaScript's rest parameter.
         next();
 
     };
+    
 
 };
 

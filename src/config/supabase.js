@@ -16,6 +16,13 @@ const supabase = createClient(
     }
 
 );
+console.log('Using secret key:',
+    config.supabase.secretKey?.startsWith('sb_secret_')
+);
+
+console.log('Using publishable key:',
+    config.supabase.secretKey?.startsWith('sb_publishable_')
+);
 
 // /Supabase recommends a separate
 //  server-side client for administrative operations.

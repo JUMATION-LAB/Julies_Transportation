@@ -9,6 +9,8 @@ const authenticate = asyncHandler(async (req, res, next) => {
 
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
         throw new AppError('Authentication required.', 401);
+        console.log('Authorization present:', !!authHeader);
+        console.log('Authorization scheme:', authHeader?.split(' ')[0]);
     }
 
     const token = authHeader.slice(7);
